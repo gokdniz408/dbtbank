@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: raw
+    schema: graminbank   # BigQuery'deki ham veri dataset'inin adi
+    tables:
+      - name: customers
+      - name: loan_applications
+      - name: loan_payments
+      - name: transactions
