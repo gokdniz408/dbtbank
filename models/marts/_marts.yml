@@ -1,0 +1,49 @@
+version: 2
+models:
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: fct_loan_applications
+    columns:
+      - name: application_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Approved', 'Disbursed', 'Closed', 'Rejected', 'Pending']
+  - name: fct_loan_payments
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: application_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_loan_applications')
+                field: application_id
+      - name: payment_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Paid', 'Late', 'Missed']
+  - name: fct_transactions
+    columns:
+      - name: transaction_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
