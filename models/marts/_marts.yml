@@ -47,3 +47,7 @@ models:
               arguments:
                 to: ref('dim_customers')
                 field: customer_id
+  - name: fct_loan_risk
+    columns:
+      - name: application_id
+        data_tests: [unique, not_null]
